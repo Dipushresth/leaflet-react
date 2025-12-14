@@ -120,3 +120,39 @@
     @apply bg-background text-foreground;
   }
 }
+
+
+.cluster-icon {
+  height: 3rem;
+  width: 3rem;
+  border-radius: 50%;
+  background-color: #fff;
+  transform: translate(-25%, -25%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 900;
+  /* transition: transform 0.25s ease; */
+  font-size: 1.5rem;
+}
+
+
+.custom-marker-cluster{
+  background: #ffffff;
+  border: 15px solid #f00800;
+  border-radius: 50%;
+  color: #000000; 
+  /* transition: transform 0.25s ease, opacity 0.25s ease; */
+  height: 33px;
+  line-height: 37px;
+  text-align: center;
+  width: 33px;
+}
+
+.leaflet-cluster-anim .leaflet-marker-icon, .leaflet-cluster-anim .leaflet-marker-shadow {
+	-webkit-transition: -webkit-transform 0.3s ease-out, opacity 0.3s ease-in;
+	-moz-transition: -moz-transform 0.3s ease-out, opacity 0.3s ease-in;
+	-o-transition: -o-transform 0.3s ease-out, opacity 0.3s ease-in;
+	transition: transform 0.3s ease-out, opacity 0.3s ease-in;
+}
+

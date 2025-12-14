@@ -1,3 +1,4 @@
+import ClusterMap from "@/components/ClusterMap";
 import LeafletMap from "@/components/LeafletMap";
 
 const Page = () => {
@@ -9,6 +10,7 @@ const Page = () => {
       <h2 className="text-2xl pb-5"> My map</h2>
       <div>
         <LeafletMap />
+        <ClusterMap />
       </div>
     </div>
   );

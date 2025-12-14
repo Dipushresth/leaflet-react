@@ -13,11 +13,21 @@ import {
   TileLayer,
   useMapEvents,
 } from "react-leaflet";
-import { LatLngExpression, LatLngBoundsExpression, latLng } from "leaflet";
+import {
+  LatLngExpression,
+  LatLngBoundsExpression,
+  latLng,
+  Icon,
+  divIcon,
+  point,
+} from "leaflet";
 import { useCallback, useMemo, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
-import { DraggableMarker } from "./DraggableMarker";
+import type { MarkerCluster } from "leaflet";
 
+import MapIcon from "../app/assets/images/marker-icon.png";
+import { DraggableMarker } from "./DraggableMarker";
+import MarkerClusterGroup from "react-leaflet-cluster";
 // function LocationMarker() {
 //   const [position, setPosition] = useState<LatLngExpression | null>(null);
 
@@ -66,6 +76,15 @@ const locations: locationProps[] = [
   { id: "2", name: "Pokhara", position: [28.2096, 83.9856] },
   { id: "3", name: "Chitwan", position: [27.6843, 84.43] },
 ];
+
+// const customIcon = new Icon({
+//   iconUrl: {MapIcon},
+//   iconSize: [38, 38],
+// });
+const customIcon = new Icon({
+  iconUrl: MapIcon.src,
+  iconSize: [18, 31],
+});
 type DraggableMarkerProps = {
   pos: LatLngExpression;
   onMove: (pos: [number, number]) => void;
@@ -84,9 +103,23 @@ function LocationMarker({ pos, onMove }: DraggableMarkerProps) {
     />
   );
 }
+const createCustomClusterIcon = (cluster: MarkerCluster) => {
+  return divIcon({
+    html: `<div class="cluster-icon">${cluster.getChildCount()}</div>`,
+    className: "custom-marker-cluster",
+    iconSize: point(48, 48),
+  });
+};
 const LeafletMapInner = () => {
   const [markerPos, setMarkerPos] = useState<[number, number]>([51.505, -0.09]);
-
+  const culusterIconStyle = {
+    backgroundColor: "white",
+    borderRadius: "50%",
+    height: "3rem",
+    width: "3rem",
+    display: "flex",
+    justifyItem: "center",
+  };
   return (
     <>
       {/* <MapContainer
@@ -113,16 +146,19 @@ const LeafletMapInner = () => {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution="&copy; OpenStreetMap contributors"
         />
-
-        {locations.map((loc) => (
-          <Marker key={loc.id} position={loc.position}>
-            <Popup>{loc.name}</Popup>
-          </Marker>
-        ))}
+        <MarkerClusterGroup
+          chunkedLoading
+          iconCreateFunction={createCustomClusterIcon}
+        >
+          {locations.map((loc) => (
+            <Marker key={loc.id} position={loc.position} icon={customIcon}>
+              <Popup>{loc.name}</Popup>
+            </Marker>
+          ))}
+        </MarkerClusterGroup>
       </MapContainer>
     </>
   );
 };
 
 export default LeafletMapInner;
- 
