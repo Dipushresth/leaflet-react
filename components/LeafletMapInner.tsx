@@ -28,6 +28,7 @@ import type { MarkerCluster } from "leaflet";
 import MapIcon from "../app/assets/images/marker-icon.png";
 import { DraggableMarker } from "./DraggableMarker";
 import MarkerClusterGroup from "react-leaflet-cluster";
+import { LeafletMapInnerProps, locationProps } from "@/types";
 // function LocationMarker() {
 //   const [position, setPosition] = useState<LatLngExpression | null>(null);
 
@@ -66,16 +67,16 @@ import MarkerClusterGroup from "react-leaflet-cluster";
 //   }, []);
 // }
 
-type locationProps = {
-  id: string;
-  name: string;
-  position: [number, number];
-};
-const locations: locationProps[] = [
-  { id: "1", name: "Kathmandu", position: [27.7172, 85.324] },
-  { id: "2", name: "Pokhara", position: [28.2096, 83.9856] },
-  { id: "3", name: "Chitwan", position: [27.6843, 84.43] },
-];
+// type locationProps = {
+//   id: string;
+//   name: string;
+//   position: [number, number];
+// };
+// const locations: locationProps[] = [
+//   { id: "1", name: "Kathmandu", position: [27.7172, 85.324] },
+//   { id: "2", name: "Pokhara", position: [28.2096, 83.9856] },
+//   { id: "3", name: "Chitwan", position: [27.6843, 84.43] },
+// ];
 
 // const customIcon = new Icon({
 //   iconUrl: {MapIcon},
@@ -110,16 +111,12 @@ const createCustomClusterIcon = (cluster: MarkerCluster) => {
     iconSize: point(48, 48),
   });
 };
-const LeafletMapInner = () => {
-  const [markerPos, setMarkerPos] = useState<[number, number]>([51.505, -0.09]);
-  const culusterIconStyle = {
-    backgroundColor: "white",
-    borderRadius: "50%",
-    height: "3rem",
-    width: "3rem",
-    display: "flex",
-    justifyItem: "center",
-  };
+const LeafletMapInner = ({
+  locations,
+  center = [28.3949, 84.124], //default
+  zoom = 7,
+   style={ height: "400px", width: "100%" }
+}: LeafletMapInnerProps) => {
   return (
     <>
       {/* <MapContainer
@@ -138,9 +135,9 @@ const LeafletMapInner = () => {
       <p>lat: {markerPos[0]}</p>
       <p>lng: {markerPos[1]}</p> */}
       <MapContainer
-        center={[28.3949, 84.124]} // Center of Nepal
-        zoom={7} // Good zoom to show Kathmandu, Pokhara, Chitwan
-        style={{ height: "400px", width: "100%" }}
+        center={center}
+        zoom={zoom}
+        style={style}
       >
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -150,7 +147,7 @@ const LeafletMapInner = () => {
           chunkedLoading
           iconCreateFunction={createCustomClusterIcon}
         >
-          {locations.map((loc) => (
+          {locations.map((loc: locationProps) => (
             <Marker key={loc.id} position={loc.position} icon={customIcon}>
               <Popup>{loc.name}</Popup>
             </Marker>
